@@ -1,0 +1,54 @@
+
+.container-box{
+     width: 100%;
+     min-height: 450px ;
+     border: 2px solid rgb(25, 222, 18) ;
+     border-radius: 12px ;
+     margin-top: 19px ;
+     display: flex;
+     flex-direction: row;
+     justify-content: space-around;
+     padding: 34px ;
+ }
+ 
+
+ /* custom card  */
+
+.custom_card {
+  border: 2px solid #28a745; /* Green border */
+  max-height: 190px ;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.platform {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.info {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.password {
+  width: 100%;
+  padding: 8px;
+  font-size: 0.95rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: #777;
+}

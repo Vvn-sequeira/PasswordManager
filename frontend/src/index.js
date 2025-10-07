@@ -3,12 +3,22 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import Home from './Home';
+import { Route , BrowserRouter as Router,Routes} from 'react-router-dom';
+import { SnackbarProvider } from 'notistack'; 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+
+ <SnackbarProvider maxSnack={3}>
+ <Router>
+  <Routes>
+     <Route path='/PasswordManager' element={<Home></Home>}></Route>
+     <Route path='/' element={<App></App>}></Route>
+  </Routes>
+ </Router>
+</SnackbarProvider>
+
 );
 
 // If you want to start measuring performance in your app, pass a function

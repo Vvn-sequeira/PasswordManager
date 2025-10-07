@@ -19,11 +19,11 @@ const userLogin = async (req , res)=> {
              return res.status(httpStatus.NOT_FOUND).json({message  : "the user Doesn't exist !! please SignUp "})
            }
 
-           const isTrue = bcrypt.compare(datas.password , isUserExisting.password)
+           const isTrue = await bcrypt.compare(datas.password , isUserExisting.password)
            if(isTrue)
            {
              let cookieToken = jwt.sign(
-                {email : datas.email , username : datas.username} ,
+                {email : isUserExisting.email , username : isUserExisting.username} ,
                 process.env.SECRET_KEY 
              );
              isUserExisting.token = cookieToken;
@@ -36,6 +36,7 @@ const userLogin = async (req , res)=> {
              })
 
              return res.status(httpStatus.OK).json({message : "Successfully Logged In "});
+
            }else{
             return res.status(401).json({message : "Invalid Credentials "})
            }
@@ -46,7 +47,7 @@ const userLogin = async (req , res)=> {
 }
 
 const userSignup = async (req , res)=> {
-     
+     console.log(1)
      let datas = req.body;
      if(!datas.username || !datas.email || !datas.password ){
          console.log("the info is missing ");

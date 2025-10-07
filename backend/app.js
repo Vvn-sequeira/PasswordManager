@@ -13,7 +13,7 @@ const app = express();
 app.use(cookieParser())
 app.use(cors({
     origin  : process.env.FRONTEND_LINK ,
-    Credential : true
+    credentials : true
 }) )
 app.use(express.json({limit : "40kb"}))
 app.use(express.urlencoded({limit: "40kb" , extended : true}));
