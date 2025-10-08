@@ -7,6 +7,7 @@ import express from "express";
 import mongoose from "mongoose";
 import cors from "cors"
 import userRoutes from "./Routes/userRoutes.js"
+import datasRoutes from "./Routes/Datas.js"
 
 
 const app = express();
@@ -22,6 +23,7 @@ const PORT = process.env.Port || 8000
 const Mongo_URL = process.env.MONGO_URL ; 
 
 app.use("/api/v1/user",userRoutes); 
+app.use("/api/v1/data",datasRoutes); 
 
 app.get("/Home" , (req ,res)=> {
   return res.json({"hello": "world"})

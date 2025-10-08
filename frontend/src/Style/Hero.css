@@ -1,28 +1,38 @@
 
 .container-box{
      width: 100%;
-     min-height: 450px ;
-     border: 2px solid rgb(25, 222, 18) ;
-     border-radius: 12px ;
-     margin-top: 19px ;
+     min-height: 450px;
+     border: 2px solid rgb(25, 222, 18);
+     border-radius: 12px;
+     margin-top: 19px;
      display: flex;
      flex-direction: row;
-     justify-content: space-around;
-     padding: 34px ;
- }
+     flex-wrap: wrap;
+     gap: 16px;
+     align-items: stretch;
+     justify-content: flex-start;
+     padding: 34px;
+     box-sizing: border-box;
+}
  
 
  /* custom card  */
 
 .custom_card {
   border: 2px solid #28a745; /* Green border */
-  max-height: 190px ;
+  box-sizing: border-box;
+  width: 100%;
+  /* Use percentage-based flex-basis so cards can grow on wide screens */
+  flex: 1 1 calc(33.333% - 16px);
+  min-width: 280px;
+  max-width: none;
+  height: auto;
+  align-self: stretch;
   border-radius: 8px;
   padding: 16px;
-  margin: 12px 0;
+  margin-top: 13px ;
   background-color: #fff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  max-width: 400px;
   font-family: 'Segoe UI', sans-serif;
 }
 
@@ -51,4 +61,54 @@
 .date {
   font-size: 0.85rem;
   color: #777;
+}
+
+/* Larger screens: allow more columns */
+@media (min-width: 1200px) and (max-width: 1400px) {
+  .custom_card{
+     flex: 1 1 calc(33.333% - 16px);
+     min-width: 300px;
+  }
+}
+@media (min-width: 1401px) and (max-width: 1600px) {
+  .custom_card{
+     flex: 1 1 calc(33.333% - 16px);
+     min-width: 320px;
+  }
+}
+@media (min-width: 1601px) {
+  .custom_card{
+     /* four columns on very wide screens */
+     flex: 1 1 calc(25% - 16px);
+     min-width: 320px;
+  }
+}
+@media (max-width: 767px) {
+  .custom_card{
+     flex: 1 1 100%;
+     min-width: 0;
+  }
+}
+/* Replace the container's flex layout with CSS Grid for predictable sizing and spacing */
+.container-box{
+  display: grid;
+  /* auto-fit will create as many columns as fit, each at least 280px, otherwise they stretch to 1fr */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px; /* row and column gap */
+  align-items: stretch;
+  justify-items: stretch;
+  padding: 34px;
+  box-sizing: border-box;
+}
+
+/* Cards fill their grid cell and use internal flex for vertical layout */
+.custom_card{
+  /* let grid control width; ensure card doesn't force overflow */
+  width: 100%;
+  min-width: 0; /* prevents flex/grid overflow issues that cause overlap */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  flex: none; /* disable old flex rules so grid sizing is used */
 }
