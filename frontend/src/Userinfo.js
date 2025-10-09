@@ -34,16 +34,18 @@ export default function Userinfo() {
   let submitLogininfo = async (e) => {
     e.preventDefault();
     try {
-      console.log("hello");
+     
       const res = await axios.post(`${apiURL}/api/v1/user/login`, loginForm, {
         withCredentials: true,
       });
+       console.log("res",res);
       enqueueSnackbar("user Logged In Successfully !!", { variant: "success" });
       setTimeout(() => {
         window.location.href = "/PasswordManager";
       }, 1000);
       clearLoginForm();
     } catch (error) {
+      console.log(error);
       enqueueSnackbar("Something went wrong , Please try again later !", {
         variant: "warning",
       });
