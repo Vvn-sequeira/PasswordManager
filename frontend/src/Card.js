@@ -60,7 +60,7 @@ export default function Card({
           className="btn"
           onClick={() => {
             setShowPassword(!showPassword);
-            Show(ID);
+            showPassword !== true ? Show(ID) : console.log("hide it ") ;
           }}
         >
           {showPassword ? "Hide" : "Show"}
