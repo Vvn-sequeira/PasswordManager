@@ -20,7 +20,7 @@ app.use(express.json({limit : "40kb"}))
 app.use(express.urlencoded({limit: "40kb" , extended : true}));
 
 const PORT = process.env.Port || 8000
-const Mongo_URL = process.env.MONGO_URL ; 
+const Mongo_URL = process.env.Mongo_URL ; 
 
 app.use("/api/v1/user",userRoutes); 
 app.use("/api/v1/data",datasRoutes); 
