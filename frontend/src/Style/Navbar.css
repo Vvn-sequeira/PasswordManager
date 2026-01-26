@@ -1,48 +1,134 @@
-
-.navbar{
-     width: 100%;
-     height: 50px ;
-     border: 2px solid rgb(33, 195, 27) ;
-     border-radius: 12px ;
-     margin-top: 19px ;
-     display: flex;
-     flex-direction: row;
-     justify-content: space-between;
-
+.navbar {
+    width: 100%;
+    /* height: 50px; Remove fixed height */
+    padding: 10px 30px;
+    background: rgba(255, 255, 255, 0.65); /* High opacity for "thick" look */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px; /* Matching Userinfo radius */
+    margin-top: 19px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 
+        0 8px 32px 0 rgba(31, 38, 135, 0.1),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1000; /* Highest priority */
 }
 
+.navbar:hover {
+    background: rgba(255, 255, 255, 0.75);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15);
+}
+
+/* Dropdown Menu Styling */
 .dropdown-menu[data-bs-popper] {
-    top: 115% !important;
-    left: -156px !important;
-    background-color: rgba(121, 252, 121, 0.996);
-    margin-top: var(--bs-dropdown-spacer) !important;
+    top: 125% !important; /* Spacing */
+    right: 0 !important;
+    left: auto !important;
+    background: #fff;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    min-width: 220px;
+    animation: fadeIn 0.2s ease-in-out;
 }
 
-
-.user{
-     margin-right: 22px ;
-     border: 2px solid rgb(126, 82, 82) ;
-     text-align: center;
-     border-radius: 50px ;
-     background-color: black;
-     color: white ;
-     cursor: pointer;
-     margin-top: -5px;
-}
-.text{
-     margin-left: 12px ;
-     font-size: 20px ;
-     font-weight: 700;
-
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 400px ) {
-    .text{
-         font-size: 15px ;
-         font-weight: 800;
+.dropdown-item {
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-weight: 500;
+    color: #555;
+    transition: all 0.2s;
+    margin-bottom: 5px;
+}
 
+.dropdown-item:hover {
+    background: #f8f9fa;
+    color: #00B4D8;
+    transform: translateX(5px);
+}
+
+.dropdown-divider {
+    border-top: 1px solid #eee;
+    margin: 10px 0;
+}
+
+/* Logout Button Specific Style */
+.dropdown-item.text-danger {
+    color: #ff4757 !important;
+    font-weight: 700;
+    background: rgba(255, 71, 87, 0.05); /* Subtle red bg */
+    text-align: center;
+    margin-top: 5px;
+}
+
+.dropdown-item.text-danger:hover {
+    background: #ff4757 !important;
+    color: white !important; /* White text on hover */
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
+    transform: translateY(-2px);
+}
+
+/* User Profile Icon Button */
+.user {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF6B6B 0%, #EE5253 100%);
+    border: 2px solid rgba(255, 255, 255, 0.8) !important; /* Visible white border */
+    color: white !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(238, 82, 83, 0.3);
+    padding: 0 !important; /* Remove default padding */
+    margin: 0;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+/* Hide Bootstrap Caret (The arrow) */
+.user::after {
+    display: none !important;
+}
+
+.user svg {
+    width: 24px;
+    height: 24px;
+    fill: white; /* Force white fill */
+}
+
+.user:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(238, 82, 83, 0.4);
+}
+
+.text {
+    margin-left: 12px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #2c3e50;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.5px;
+}
+
+@media (max-width: 400px) {
+    .text {
+        font-size: 18px;
+        font-weight: 700;
     }
-
 }
 
 

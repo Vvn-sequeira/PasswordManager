@@ -1,5 +1,5 @@
 import React from "react";
-import "./Style/Navbar.css";
+import "./Style/Filter.css";
 import { Link } from "react-router-dom";
 
 export default function Filter() {

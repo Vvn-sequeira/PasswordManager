@@ -1,0 +1,103 @@
+.Filterbar {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 10px 13px;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 180, 216, 0.3);
+    border-radius: 20px;
+    margin: 18px auto;
+    width: fit-content;
+    min-width: 61%;
+    max-width: 101%;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    overflow-x: auto;
+    justify-content: flex-start;
+    align-items: center;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    height: 60px ;
+}
+
+/* Hide scrollbar for Chrome/Safari/Webkit */
+.Filterbar::-webkit-scrollbar {
+    display: none;
+}
+
+.Filterbar .btn {
+    background: rgba(255, 255, 255, 0.7); /* More visible background */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    color: #444;
+    font-weight: 600;
+    padding: 8px 24px;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-size: 0.95rem;
+    margin: 0; /* Align perfectly */
+    white-space: nowrap; /* Keep text on one line */
+    flex-shrink: 0; /* Don't squash buttons */
+}
+
+.Filterbar .btn:hover {
+    background: #fff;
+    color: #00B4D8; /* Bright Blue */
+    border-color: #00B4D8;
+    box-shadow: 0 0 15px rgba(0, 180, 216, 0.4); /* Glowing effect */
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* Active State or Selection style (optional enhancement) */
+.Filterbar .btn:active, .Filterbar .btn:focus {
+    background: white;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Others Link - Style as a button-link */
+.Filterbar a {
+    color: #666;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 6px 18px;
+    border-radius: 30px;
+    transition: all 0.3s;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.Filterbar a:hover {
+    color: #4facfe;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Expanded Dropdown Area */
+.collapse .card-body {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    margin-top: 10px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+}
+
+.DropdownFilterbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.DropdownFilterbar .btn {
+    font-size: 0.9rem;
+    padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+}
+
+.DropdownFilterbar .btn:hover {
+    background: #fff;
+    color: #0288d1;
+    border-color: #0288d1;
+}

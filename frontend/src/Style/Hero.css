@@ -1,114 +1,150 @@
 
-.container-box{
-     width: 100%;
-     min-height: 450px;
-     border: 2px solid rgb(25, 222, 18);
-     border-radius: 12px;
-     margin-top: 19px;
-     display: flex;
-     flex-direction: row;
-     flex-wrap: wrap;
-     gap: 16px;
-     align-items: stretch;
-     justify-content: flex-start;
-     padding: 34px;
-     box-sizing: border-box;
+.container-box {
+    width: 100%;
+    min-height: 250px;
+    /* Removed the green border */
+    /* border: 2px solid rgb(25, 222, 18); */ 
+    border-radius: 20px;
+    margin-top: 30px;
+    /* Use Grid for layout */
+    display: grid;
+    /* Using auto-fill with a smaller min-width to prevent cards from becoming too huge. 
+       minmax(260px, 300px) ensures they have a max width and don't stretch indefinitely. 
+       justify-content: center keeps them centered if they don't fill the row. */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    justify-items: center; /* Center cards in their cells */
+    box-sizing: border-box;
+    /* Glassy background for the container itself (optional, or keep transparent) */
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.2);
 }
- 
 
- /* custom card  */
-
+/* Custom Card Styling */
 .custom_card {
-  border: 2px solid #28a745; /* Green border */
-  box-sizing: border-box;
-  width: 100%;
-  /* Use percentage-based flex-basis so cards can grow on wide screens */
-  flex: 1 1 calc(33.333% - 16px);
-  min-width: 280px;
-  max-width: none;
-  height: auto;
-  align-self: stretch;
-  border-radius: 8px;
-  padding: 16px;
-  margin-top: 13px ;
-  background-color: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  font-family: 'Segoe UI', sans-serif;
+    background: rgba(255, 255, 255, 0.65); /* Thick Glass */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    padding: 24px;
+    box-sizing: border-box;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.05),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: 'Outfit', sans-serif;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 320px; /* Ensure they don't get too wide on large screens, close to original feel */
+}
+
+.custom_card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%); /* Sky Blue Gradient Top Border */
+}
+
+.custom_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 137, 236, 0.15); /* Blue-ish shadow on hover */
+    background: rgba(255, 255, 255, 0.85);
 }
 
 .platform {
-  font-weight: bold;
-  font-size: 1.1rem;
-  margin-bottom: 8px;
-  color: #333;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+    color: #2c3e50;
+    letter-spacing: 0.5px;
 }
 
-.info {
-  font-size: 0.95rem;
-  margin-bottom: 8px;
-  color: #555;
+.infoo {
+    font-size: 0.95rem;
+    color: #607d8b;
+    margin-bottom: 20px !important;
+    font-weight: 500;
 }
 
+/* Password Input Field */
 .password {
-  width: 100%;
-  padding: 8px;
-  font-size: 0.95rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  margin-bottom: 8px;
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 0.95rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    margin-bottom: 0; /* Alignment handled by flex gap */
+    color: #333;
+    outline: none;
+    transition: all 0.2s;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.password:focus {
+    background: #fff;
+    border-color: #4facfe;
+    box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+}
+
+/* Show/Hide Button */
+.custom_card .btn {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+.custom_card .btn:hover {
+    opacity: 0.9;
+    box-shadow: 0 4px 10px rgba(0, 242, 254, 0.4);
 }
 
 .date {
-  font-size: 0.85rem;
-  color: #777;
+    font-size: 0.8rem;
+    color: #90a4ae;
+    margin-top: 15px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-/* Larger screens: allow more columns */
-@media (min-width: 1200px) and (max-width: 1400px) {
-  .custom_card{
-     flex: 1 1 calc(33.333% - 16px);
-     min-width: 300px;
-  }
-}
-@media (min-width: 1401px) and (max-width: 1600px) {
-  .custom_card{
-     flex: 1 1 calc(33.333% - 16px);
-     min-width: 320px;
-  }
-}
-@media (min-width: 1601px) {
-  .custom_card{
-     /* four columns on very wide screens */
-     flex: 1 1 calc(25% - 16px);
-     min-width: 320px;
-  }
-}
-@media (max-width: 767px) {
-  .custom_card{
-     flex: 1 1 100%;
-     min-width: 0;
-  }
-}
-/* Replace the container's flex layout with CSS Grid for predictable sizing and spacing */
-.container-box{
-  display: grid;
-  /* auto-fit will create as many columns as fit, each at least 280px, otherwise they stretch to 1fr */
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px; /* row and column gap */
-  align-items: stretch;
-  justify-items: stretch;
-  padding: 34px;
-  box-sizing: border-box;
+/* Delete Action */
+.date span[onClick] {
+    color: #ff6b6b !important;
+    background: rgba(255, 107, 107, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: all 0.2s;
 }
 
-/* Cards fill their grid cell and use internal flex for vertical layout */
-.custom_card{
-  /* let grid control width; ensure card doesn't force overflow */
-  width: 100%;
-  min-width: 0; /* prevents flex/grid overflow issues that cause overlap */
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  flex: none; /* disable old flex rules so grid sizing is used */
+.date span[onClick]:hover {
+    background: #ff6b6b;
+    color: white !important;
+    transform: scale(1.05);
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 768px) {
+    .container-box {
+        padding: 20px;
+        grid-template-columns: 1fr; /* Stack on mobile */
+    }
 }

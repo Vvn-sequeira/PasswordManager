@@ -7,7 +7,7 @@ import Dropdown from "react-bootstrap/Dropdown";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 const apiURL = process.env.REACT_APP_API_URL;
-export default function CollectData() {
+export default function CollectData({ toggleRefresh }) {
   const { enqueueSnackbar } = useSnackbar();
   let [signupForm, setSignupForm] = useState({
     platform: "",
@@ -24,6 +24,7 @@ export default function CollectData() {
       enqueueSnackbar("The Infomation is Stored Safely", {
         variant: "success",
       });
+      if (toggleRefresh) toggleRefresh(); // Trigger refresh in parent
       clearSignupForm();
     } catch (error) {
       enqueueSnackbar(error.response.data.message,{
@@ -75,7 +76,7 @@ export default function CollectData() {
 
 
   return (
-    <div className="container">
+    <div className="container CollectDataContainer">
       <div className="Manager-bar ">
         <h4>Manage your Password </h4>
 

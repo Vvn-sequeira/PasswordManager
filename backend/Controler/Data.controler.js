@@ -20,7 +20,7 @@ const CollectData = async (req, res) => {
       return res.status(401).json({ error: "No token provided" });
     }
     const decoded = jwt.verify(token, process.env.SECRET_KEY);
-    console.log("the Token value after verifying : ", decoded);
+    // console.log("the Token value after verifying : ", decoded);
 
     const platformExist = await Datas.findOne({
       email: decoded.email,
@@ -36,7 +36,7 @@ const CollectData = async (req, res) => {
     // Ok store the Platform with the Password (Encrypted)
     // Encrypt the passsword
     let EncryptedPassword = jwt.sign(data.password, process.env.SECRET_KEY);
-    console.log("the Encrypted values : ", EncryptedPassword);
+    // console.log("the Encrypted values : ", EncryptedPassword);
 
     // Save the data in DB
     let TempData = new Datas({

@@ -29,7 +29,7 @@ const userLogin = async (req, res) => {
         { email: isUserExisting.email, username: isUserExisting.username , ID : isUserExisting._id  },
         process.env.SECRET_KEY
       );
-     console.log("the Encrypted values : " , cookieToken);
+    //  console.log("the Encrypted values : " , cookieToken);
       isUserExisting.token = cookieToken;
       await isUserExisting.save();
 
@@ -52,7 +52,7 @@ const userLogin = async (req, res) => {
 };
 
 const userSignup = async (req, res) => {
-  console.log(1);
+  // console.log(1);
   let datas = req.body;
   if (!datas.username || !datas.email || !datas.password) {
     console.log("the info is missing ");
@@ -96,7 +96,7 @@ const protectedData = async(req , res) => {
   try {
     const decoded = jwt.verify(token, process.env.SECRET_KEY);
     res.json({ message: "Token decoded successfully", user: decoded });
-    console.log("the Token value after verifying : " , decoded);
+    // console.log("the Token value after verifying : " , decoded);
   } catch (err) {
     console.error("JWT decode error:", err);
     res.status(403).json({ error: "Invalid or expired token" });
