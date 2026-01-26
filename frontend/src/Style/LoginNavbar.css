@@ -1,0 +1,38 @@
+.LoginNavbar-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    position: absolute;
+    top: 20px;
+    z-index: 10;
+}
+
+.glass-navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.15); /* Ultra transparent */
+    backdrop-filter: blur(20px); /* Stronger Blur */
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Subtler border */
+    border-radius: 50px; /* Curvy border rectangle */
+    padding: 10px 40px;
+    width: 300px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+}
+
+.nav-icon {
+    font-size: 24px;
+    color: #00B4D8;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-icon:hover {
+    transform: scale(1.2);
+    color: #4facfe;
+    filter: drop-shadow(0 0 5px rgba(0, 180, 216, 0.5));
+}

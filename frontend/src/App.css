@@ -5,9 +5,112 @@ html, body, #root, .App {
 }
 
 .App {
-    height: 100%;
+    height: 100vh;
     width: 100%;
     display: flex;
     flex-direction: column;
-    background: #051622;
+    /* Background is handled in index.css */
+    overflow: hidden;
+}
+
+.landing-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    padding-top: 60px; /* Space for Navbar */
+}
+
+/* Left Side */
+.landing-left {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 50px;
+}
+
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Align text to left of this container */
+    color: #2c3e50;
+}
+
+.main-logo-icon {
+    font-size: 15rem; /* Huge icon */
+    color: rgba(255, 255, 255, 0.5);
+    filter: drop-shadow(0 0 20px rgba(0, 180, 216, 0.3));
+    margin-bottom: 20px;
+}
+
+.logo-area h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    margin: 0;
+    color: #051622;
+    text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+}
+
+.logo-area p {
+    font-size: 1.5rem;
+    color: #666;
+    margin-left: 5px;
+}
+
+/* Right Side */
+.landing-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .landing-container {
+        flex-direction: column;
+        overflow-y: auto;
+        padding-top: 100px; /* More space for Navbar */
+        justify-content: flex-start; /* Start from top */
+        gap: 10px; /* Reduced gap as requested (User Req: Reduce space) */
+    }
+    
+    .landing-left {
+        flex: 0 0 auto;
+        padding: 10px; /* Reduced padding */
+        order: 1; 
+        height: auto;
+    }
+
+    .logo-area {
+        align-items: center;
+        text-align: center;
+    }
+
+    /* Hide Image/Icon on small screens (User Req #1) */
+    .main-logo-icon {
+        display: none; 
+    }
+
+    .logo-area h1 {
+        font-size: 2.5rem;
+        margin-bottom: 5px; /* Reduced margin */
+    }
+
+    .logo-area p {
+        font-size: 1.2rem;
+    }
+
+    .landing-right {
+        order: 2;
+        padding-bottom: 50px;
+        width: 100%; /* Ensure container takes full width for centering */
+        height: auto;
+        align-items: flex-start;
+    }
 }

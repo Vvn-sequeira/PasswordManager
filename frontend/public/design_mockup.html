@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Mockup - Thick Glassmorphism</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            font-family: 'Outfit', sans-serif;
+            /* Premium Sky Blue Gradient Background */
+            background: linear-gradient(135deg, #e0f7fa 0%, #c4e4ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* The Main Glass Card */
+        .glass-container {
+            width: 800px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.65); /* High opacity for "thick" look */
+            backdrop-filter: blur(20px); /* Heavy blur */
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8); /* Crisp white border */
+            border-radius: 30px;
+            box-shadow: 
+                0 8px 32px 0 rgba(31, 38, 135, 0.15), /* Soft drop shadow */
+                inset 0 0 0 1px rgba(255, 255, 255, 0.5); /* Inner light for depth */
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 5px;
+            border-radius: 15px;
+            width: fit-content;
+        }
+
+        .tab {
+            padding: 10px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: #555;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: #fff;
+            color: #00B4D8;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            font-weight: 700;
+        }
+
+        /* Inner Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* Thick Glass Cards for Items */
+        .item-card {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .item-title {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .item-sub {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Glass Input */
+        .glass-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+
+        /* Button */
+        .btn-primary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3);
+            width: 100%;
+            margin-top: auto;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="glass-container">
+        <h1>Manage your Password</h1>
+        
+        <div class="nav-tabs">
+            <div class="tab">E-mail</div>
+            <div class="tab active">Web</div>
+            <div class="tab">Apps</div>
+            <div class="tab">Lock</div>
+        </div>
+
+        <div class="content-grid">
+            <!-- Card 1 -->
+            <div class="item-card">
+                <div class="item-title">Web</div>
+                <div class="item-sub">PasswordManager.app</div>
+                <input type="password" class="glass-input" value="********" readonly>
+                <div style="font-size: 10px; color: #888;">Updated: Just now</div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="item-card">
+                <div class="item-title">Email</div>
+                <div class="item-sub">user@example.com</div>
+                <input type="password" class="glass-input" value="********" readonly>
+                <div style="font-size: 10px; color: #888;">Updated: Yesterday</div>
+            </div>
+
+             <!-- Card 3 -->
+             <div class="item-card">
+                <div class="item-title">Cloud</div>
+                <div class="item-sub">Google Drive</div>
+                <input type="password" class="glass-input" value="********" readonly>
+                <div style="font-size: 10px; color: #888;">Updated: 2 days ago</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

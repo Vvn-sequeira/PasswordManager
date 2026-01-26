@@ -2,78 +2,86 @@ import React, { useState } from "react";
 import "./Style/Userinfo.css";
 import axios from "axios";
 import { useSnackbar } from "notistack";
- 
+import Spinner from 'react-bootstrap/Spinner';
+
 const apiURL = process.env.REACT_APP_API_URL;
+
 export default function Userinfo() {
   const { enqueueSnackbar } = useSnackbar();
-  let [selected, setSelected] = useState(1);
-  let [loginForm, setLoginForm] = useState({
+  const [selected, setSelected] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [loginForm, setLoginForm] = useState({
     email: "",
     password: "",
   });
-  let [signupForm, setSignupForm] = useState({
+  const [signupForm, setSignupForm] = useState({
     email: "",
     password: "",
     username: "",
   });
 
-  let clearLoginForm = () => {
+  const clearLoginForm = () => {
     setLoginForm({
       email: "",
       password: "",
     });
   };
-  let clearSignupForm = () => {
+  const clearSignupForm = () => {
     setSignupForm({
-     email: "",
-    password: "",
-    username: "",
+      email: "",
+      password: "",
+      username: "",
     });
   };
 
-  let submitLogininfo = async (e) => {
+  const submitLogininfo = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
-     
       const res = await axios.post(`${apiURL}/api/v1/user/login`, loginForm, {
         withCredentials: true,
       });
-       console.log("res",res);
-      enqueueSnackbar("user Logged In Successfully !!", { variant: "success" });
+      console.log("res", res);
+      enqueueSnackbar("User Logged In Successfully !!", { variant: "success" });
       setTimeout(() => {
         window.location.href = "/PasswordManager";
       }, 1000);
       clearLoginForm();
     } catch (error) {
       console.log(error);
-      enqueueSnackbar("Something went wrong , Please try again later !", {
+      enqueueSnackbar("Something went wrong, please try again later!", {
         variant: "warning",
       });
+      setLoading(false);
     }
   };
-  let submitSignupinfo = async (e) => {
+
+  const submitSignupinfo = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
-      console.log("Singup");
+      console.log("Signup");
       const res = await axios.post(`${apiURL}/api/v1/user/signup`, signupForm, {
         withCredentials: true,
       });
-      enqueueSnackbar("user Registered Successfully !! please Log In now", {
+      enqueueSnackbar("User Registered Successfully !! Please Log In now", {
         variant: "success",
       });
       setSelected(1);
       clearSignupForm();
     } catch (error) {
-      enqueueSnackbar("Something went wrong , Please try again later !", {
+      enqueueSnackbar("Something went wrong, please try again later!", {
         variant: "warning",
       });
+    } finally {
+      setLoading(false);
     }
   };
 
-  let loginOnClick = (e) => {
+  const loginOnClick = (e) => {
     setLoginForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
-  let signupOnclick = (e) => {
+  const signupOnclick = (e) => {
     setSignupForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
@@ -90,7 +98,6 @@ export default function Userinfo() {
           onClick={() => setSelected(0)}
           className={selected === 0 ? "selected-options2 " : "hi"}
         >
-          {" "}
           SignUp
         </p>
       </div>
@@ -123,8 +130,9 @@ export default function Userinfo() {
             onClick={submitLogininfo}
             className="btn btn-primary mt-3"
             style={{ width: "100%" }}
+            disabled={loading}
           >
-            Regester yourself{" "}
+            {loading ? <Spinner animation="border" size="sm" /> : "Login"}
           </button>
         </div>
       ) : (
@@ -167,8 +175,9 @@ export default function Userinfo() {
               onClick={submitSignupinfo}
               className="btn btn-primary mt-3"
               style={{ width: "100%" }}
+              disabled={loading}
             >
-              Regester yourself{" "}
+              {loading ? <Spinner animation="border" size="sm" /> : "Register Yourself"}
             </button>
           </div>
         </div>
